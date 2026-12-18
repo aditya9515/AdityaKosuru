@@ -38,6 +38,12 @@ export function ProjectDetail({ project }: { project: Project }) {
             </div>
           </div>
           <h1>{project.title.join(" ")}</h1>
+          {"evidence" in project && (
+            <div className="intro-statement" style={{ marginBlock: "1.5rem" }}>
+              <p>{project.evidence.text}</p>
+              <a href={project.evidence.url} style={{ textDecoration: "underline" }}>{project.evidence.label} ↗</a>
+            </div>
+          )}
           <div className="detail-image">
             <img src={project.image} alt={`${project.title.join(" ")} project cover`} />
           </div>

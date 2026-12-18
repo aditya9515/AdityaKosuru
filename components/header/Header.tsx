@@ -16,7 +16,9 @@ export function Header() {
     window.dispatchEvent(
       new CustomEvent("portfolio:scroll-lock", { detail: open }),
     );
+    const timer = open ? window.setTimeout(() => document.querySelector<HTMLAnchorElement>("#mobile-menu a")?.focus(), 50) : undefined;
     return () => {
+      window.clearTimeout(timer);
       window.dispatchEvent(
         new CustomEvent("portfolio:scroll-lock", { detail: false }),
       );
@@ -53,7 +55,7 @@ export function Header() {
         </button>
       </div>
 
-      <div id="mobile-menu" className="mobile-menu" aria-hidden={!open}>
+      <div onKeyDown={(event) => { if (event.key === "Escape") { close(); document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus(); } }} id="mobile-menu" className="mobile-menu" aria-hidden={!open} inert={!open}>
         <nav aria-label="Mobile navigation">
           {links.map(([number, label, href], index) => (
             <a
@@ -67,7 +69,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <p>AI · Data · Full-stack · India</p>
+        <p>Backend engineering · Developer tools</p>
       </div>
     </header>
   );

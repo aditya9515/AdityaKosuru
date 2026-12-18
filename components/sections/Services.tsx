@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { services } from "@/lib/content";
 
 function ServiceRow({
@@ -14,7 +14,6 @@ function ServiceRow({
   open: boolean;
   onToggle: () => void;
 }) {
-  const contentRef = useRef<HTMLDivElement>(null);
   const left = service.align !== "right";
 
   return (
@@ -46,9 +45,7 @@ function ServiceRow({
       </button>
 
       <div
-        className="service-panel"
-        ref={contentRef}
-        style={{ maxHeight: open ? contentRef.current?.scrollHeight ?? 180 : 0 }}
+        className="service-panel" hidden={!open}
       >
         <p>{service.description}</p>
       </div>

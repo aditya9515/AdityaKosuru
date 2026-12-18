@@ -11,9 +11,9 @@ export async function generateMetadata(): Promise<Metadata> {
     requestHeaders.get("x-forwarded-proto") ??
     (host.startsWith("localhost") ? "http" : "https");
   const baseUrl = `${protocol}://${host}`;
-  const title = "Aditya Kosuru — AI, Data & Full-Stack Developer";
+  const title = "Aditya Kosuru — Backend Engineering & Developer Tools";
   const description =
-    "Portfolio of Aditya Kosuru, building AI agents, data platforms, and full-stack products from India.";
+    "Portfolio of Aditya Kosuru, building backend services and developer tools from India.";
 
   return {
     metadataBase: new URL(baseUrl),
@@ -35,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: `${baseUrl}/og.png`,
           width: 1792,
           height: 1024,
-          alt: "Aditya Kosuru — AI, Data & Full-Stack Developer",
+          alt: "Aditya Kosuru — Backend Engineering & Developer Tools",
         },
       ],
     },

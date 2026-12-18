@@ -76,16 +76,6 @@ export function usePageMotion(ready: boolean) {
           },
         );
         gsap.fromTo(
-          ".marquee-row",
-          { clipPath: "inset(0 0 100% 0)" },
-          {
-            clipPath: "inset(0 0 0% 0)",
-            duration: 1,
-            stagger: 0.08,
-            ease: "power4.out",
-          },
-        );
-        gsap.fromTo(
           ".hero-meta, .header-inner > *",
           { y: 20, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.8, stagger: 0.06, ease: "power4.out" },
@@ -223,7 +213,7 @@ export function usePageMotion(ready: boolean) {
 
       if (!reduced) {
         gsap.from("[data-service-row]", {
-          x: (index) => (index % 2 === 0 ? -80 : 80),
+          y: 24,
           opacity: 0,
           duration: 0.8,
           stagger: 0.12,

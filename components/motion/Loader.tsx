@@ -11,9 +11,8 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const played = sessionStorage.getItem("introPlayed") === "true";
     if (reduced || played) {
-      setVisible(false);
-      onComplete();
-      return;
+      const frame = requestAnimationFrame(() => { setVisible(false); onComplete(); });
+      return () => cancelAnimationFrame(frame);
     }
 
     document.documentElement.classList.add("intro-loading");

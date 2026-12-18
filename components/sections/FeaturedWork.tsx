@@ -51,7 +51,7 @@ export function FeaturedWork() {
         <p>[Scroll to explore more]</p>
       </div>
       <div className="site-container project-list">
-        {projects.map((project) => (
+        {[...projects].sort((a, b) => a.number.localeCompare(b.number)).map((project) => (
           <ProjectItem project={project} key={project.number} />
         ))}
       </div>

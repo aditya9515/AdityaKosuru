@@ -9,9 +9,7 @@ export function About() {
       </h2>
       <div className="about-copy">
         <p className="reveal-copy" data-lines>
-          I build AI agents, data platforms, and full-stack products—taking
-          ideas from architecture and model workflows through to interfaces
-          people can actually use.
+          I work on backend services and developer tools, from payment retries and database queries to Windows process handling.
         </p>
         <p className="reveal-copy about-copy-secondary" data-lines>
           I’m a Data Science undergraduate at Manipal Academy of Higher
@@ -30,7 +28,7 @@ export function About() {
         </div>
         <div>
           <span>Focus</span>
-          <strong>AI · Data · Product</strong>
+          <strong>Backend · Developer tools</strong>
         </div>
       </div>
     </section>

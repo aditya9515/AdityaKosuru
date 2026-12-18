@@ -3,8 +3,7 @@ export function Footer() {
     <footer id="contact" className="contact" data-footer>
       <div className="site-container contact-main">
         <p className="footer-intro" data-footer-item>
-          I’m open to AI, data, and software engineering roles—along with
-          ambitious collaborations where I can help build the whole system.
+          I’m available for backend engineering and developer tools internships in Bengaluru, Hyderabad and remotely in India.
         </p>
         <div className="footer-title-mask">
           <h2 data-footer-title>Get in touch</h2>
